@@ -106,13 +106,13 @@ namespace CoordinateSharp_UnitTests
             var ts = new DateTime(650, 3, 18, 4, 55, 0) - c.CelestialInfo.Equinoxes.Spring;
             Assert.AreEqual(0, ts.TotalSeconds, delta);
             //Summer
-            ts = new DateTime(650, 6, 19, 21, 36, 0) - c.CelestialInfo.Solstices.Summer;
+            ts = new DateTime(650, 6, 19, 20, 31, 0) - c.CelestialInfo.Solstices.Summer;
             Assert.AreEqual(0, ts.TotalSeconds, delta);
             //Fall
-            ts = new DateTime(650, 9, 20, 20, 55, 0) - c.CelestialInfo.Equinoxes.Fall;
+            ts = new DateTime(650, 9, 20, 18, 31, 0) - c.CelestialInfo.Equinoxes.Fall;
             Assert.AreEqual(0, ts.TotalSeconds, delta);
             //Winter
-            ts = new DateTime(650, 12, 18, 18, 37, 0) - c.CelestialInfo.Solstices.Winter;
+            ts = new DateTime(650, 12, 18, 18, 21, 0) - c.CelestialInfo.Solstices.Winter;
             Assert.AreEqual(0, ts.TotalSeconds, delta);
         }
 

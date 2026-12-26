@@ -273,7 +273,7 @@ namespace CoordinateSharp
             double moonL = 218.3165 + 481267.8813 * t;
             cel.sunMeanLongitude = sunL.NormalizeDegrees360();
             //nutations in longitude
-            double lngNutation = (-17.20).ToSeconds() * Math.Sin(la) - (1.32).ToSeconds() * Math.Sin(2 * sunL) - (.23).ToSeconds() * Math.Sin(2 * moonL) + (.21).ToSeconds() * Math.Sin(2*la);
+            double lngNutation = (-17.20).ToSeconds() * Math.Sin(la) - (1.32).ToSeconds() * Math.Sin(2 * sunL.ToRadians()) - (.23).ToSeconds() * Math.Sin(2 * moonL.ToRadians()) + (.21).ToSeconds() * Math.Sin(2*la);
             cel.longitude = geocentricLongitude + lngNutation;
 
             ////nutations in obliquity
@@ -532,8 +532,8 @@ namespace CoordinateSharp
             //50.1
             //JDE = 2451534.6698 + 27.55454989 * k 
             //                     -0.0006691 * Math.Pow(T,2)
-            //                     -0.000.01098 * Math.Pow(T,3)
-            //                     -0.0000000052 * Math.Pow(T,4)
+            //                     -0.000001098 * Math.Pow(T,3)
+            //                     +0.0000000052 * Math.Pow(T,4)
 
             //50.2
             //K approx = (yv - 1999.97)*13.2555
@@ -564,7 +564,7 @@ namespace CoordinateSharp
             //Find JDE using formula 50.1
             double JDE = 2451534.6698 + 27.55454989 * k -
                 0.0006691 * Math.Pow(T, 2) -
-                0.00001098 * Math.Pow(T, 3) -
+                0.000001098 * Math.Pow(T, 3) +
                 0.0000000052 * Math.Pow(T, 4);
 
             //Find Moon's mean elongation at time JDE.

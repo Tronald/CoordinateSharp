@@ -468,18 +468,18 @@ namespace CoordinateSharp
             {
                 double Y = d.Year / 1000.0; //Determine if actual int
                 springEquinoxJDE = 1721139.29189 + 365242.13740 * Y + 0.06134 * Math.Pow(Y, 2) + 0.00111 * Math.Pow(Y, 3) - 0.00071 * Math.Pow(Y, 4);
-                fallEquinoxJDE = 1721325.70455 + 365242.49558 * Y + 0.11677 * Math.Pow(Y, 2) + 0.00297 * Math.Pow(Y, 3) - 0.00074 * Math.Pow(Y, 4);
-                summerSolsticeJDE = 1721233.25401 + 365241.72562 * Y + 0.05323 * Math.Pow(Y, 2) + 0.00907 * Math.Pow(Y, 3) - 0.00025 * Math.Pow(Y, 4);
-                winterSolsticeJDE = 1721414.39987 + 365242.88257 * Y + 0.00769 * Math.Pow(Y, 2) + 0.00933 * Math.Pow(Y, 3) - 0.00006 * Math.Pow(Y, 4);
+                fallEquinoxJDE = 1721325.70455 + 365242.49558 * Y - 0.11677 * Math.Pow(Y, 2) - 0.00297 * Math.Pow(Y, 3) + 0.00074 * Math.Pow(Y, 4);
+                summerSolsticeJDE = 1721233.25401 + 365241.72562 * Y - 0.05323 * Math.Pow(Y, 2) + 0.00907 * Math.Pow(Y, 3) + 0.00025 * Math.Pow(Y, 4);
+                winterSolsticeJDE = 1721414.39987 + 365242.88257 * Y - 0.00769 * Math.Pow(Y, 2) - 0.00933 * Math.Pow(Y, 3) - 0.00006 * Math.Pow(Y, 4);
             }
             //Table 27B
             else
             {
                 double Y = (d.Year - 2000) / 1000.0; //Determine if actual in
-                springEquinoxJDE = 2451623.80984 + 365242.37404* Y + 0.05169 * Math.Pow(Y, 2) + 0.00411 * Math.Pow(Y, 3) - 0.00057 * Math.Pow(Y, 4);
-                fallEquinoxJDE = 2451810.21715 + 365242.01767 * Y + 0.11575 * Math.Pow(Y, 2) + 0.00337 * Math.Pow(Y, 3) - 0.00078 * Math.Pow(Y, 4);
+                springEquinoxJDE = 2451623.80984 + 365242.37404* Y + 0.05169 * Math.Pow(Y, 2) - 0.00411 * Math.Pow(Y, 3) - 0.00057 * Math.Pow(Y, 4);
+                fallEquinoxJDE = 2451810.21715 + 365242.01767 * Y - 0.11575 * Math.Pow(Y, 2) + 0.00337 * Math.Pow(Y, 3) + 0.00078 * Math.Pow(Y, 4);
                 summerSolsticeJDE = 2451716.56767 + 365241.62603* Y + 0.00325 * Math.Pow(Y, 2) + 0.00888 * Math.Pow(Y, 3) - 0.00030 * Math.Pow(Y, 4);
-                winterSolsticeJDE = 2451900.05952+ 365242.74049 * Y + 0.06233 * Math.Pow(Y, 2) + 0.00823 * Math.Pow(Y, 3) - 0.00032 * Math.Pow(Y, 4);
+                winterSolsticeJDE = 2451900.05952+ 365242.74049 * Y - 0.06223 * Math.Pow(Y, 2) - 0.00823 * Math.Pow(Y, 3) + 0.00032 * Math.Pow(Y, 4);
             }
 
             c.Solstices.Summer = Get_Soltice_Equinox_From_JDE0(summerSolsticeJDE, offset);
@@ -542,7 +542,7 @@ namespace CoordinateSharp
             double apparentLongitude = trueLongitude - .00569 - .00478 * Math.Sin(ascendingNode.ToRadians());
             double apparentLongitudeRadians = apparentLongitude.ToRadians();
 
-            double E = Format.ToDegrees(23, 26, 21.488) - (46.8150 / 3600) * T - (.00059 / 3600) * Math.Pow(T, 2) + (.001813 / 3600) * Math.Pow(T, 3);//22.2 Obliquity of the ecliptic
+            double E = Format.ToDegrees(23, 26, 21.448) - (46.8150 / 3600) * T - (.00059 / 3600) * Math.Pow(T, 2) + (.001813 / 3600) * Math.Pow(T, 3);//22.2 Obliquity of the ecliptic
 
             double tra = Math.Atan2(Math.Cos(E.ToRadians()) * Math.Sin(trueLongitudeRadians), Math.Cos(trueLongitudeRadians)); //25.6 True Right Ascensions. Using Atan2 we can move tan to the right side of the function with Numerator, Denominator
           
